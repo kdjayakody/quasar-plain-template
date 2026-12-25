@@ -8,7 +8,7 @@ export const routes = [
     children: [
       {
         path: "/",
-        component: () => import("pages/index.vue")
+        component: () => import("pages/Index.vue")
       }
     ]
   },

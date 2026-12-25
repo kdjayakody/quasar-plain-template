@@ -1,7 +1,13 @@
 <template>
-<q-drawer :width="250" @input="updateLeftDrawer({ updates: { leftDrawer: !leftDrawer } })" :value="leftDrawer">
+<q-drawer show-if-above :width="250" @input="updateLeftDrawer({ updates: { leftDrawer: $event } })" :value="leftDrawer">
     <q-scroll-area class="fit bg-grey-2 text-dark">
         <q-list padding>
+            <q-item clickable v-ripple to="/" exact>
+                <q-item-section avatar>
+                    <q-avatar icon="home" color="grey-5" text-color="grey-7" square />
+                </q-item-section>
+                <q-item-section>Home</q-item-section>
+            </q-item>
             <q-item clickable v-ripple to="/dashboard">
                 <q-item-section avatar>
                     <q-avatar icon="dashboard" color="grey-5" text-color="grey-7" square />
