@@ -9,7 +9,7 @@
 const path = require("path");
 const env = require("quasar-dotenv").config();
 
-module.exports = function (/* ctx */) {
+module.exports = function (ctx) {
   return {
     // https://quasar.dev/quasar-cli/supporting-ts
     supportTS: false,
@@ -47,7 +47,8 @@ module.exports = function (/* ctx */) {
 
     // Full list of options: https://quasar.dev/quasar-cli/quasar-conf-js#Property%3A-build
     build: {
-      vueRouterMode: 'history', // available values: 'hash', 'history'
+      vueRouterMode: 'hash', // hash mode keeps GitHub Pages routes working without server rewrites
+      publicPath: ctx.prod ? '/quasar-plain-template/' : '/',
 
       // transpile: false,
 
@@ -101,7 +102,7 @@ module.exports = function (/* ctx */) {
 
     // animations: 'all', // --- includes all animations
     // https://quasar.dev/options/animations
-    animations: [],
+    animations: ['slideInUp', 'slideOutDown'],
 
     // https://quasar.dev/quasar-cli/developing-ssr/configuring-ssr
     ssr: {

@@ -15,10 +15,8 @@
 </template>
 
 <script>
-import toolbar from "./common/toolbar";
-import tp_toolbar from "./common/toolbar";
-
-import drawer from "./common/drawer";
+import toolbar from "./common/Toolbar.vue";
+import drawer from "./common/Drawer.vue";
 
 export default {
     data() {
